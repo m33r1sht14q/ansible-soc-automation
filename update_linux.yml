@@ -1,0 +1,9 @@
+---
+- name: Automate Security Patching and System Updates
+  hosts: linux_targets
+  become: yes  # This tells Ansible to run as 'sudo'
+  tasks:
+    - name: Update apt cache and upgrade all packages
+      apt:
+        update_cache: yes
+        upgrade: dist

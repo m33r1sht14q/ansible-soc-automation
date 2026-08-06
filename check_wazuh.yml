@@ -1,0 +1,12 @@
+---
+- name: Wazuh Agent Health Check
+  hosts: linux_targets
+  become: yes
+  tasks:
+    - name: Execute the internal Wazuh status check
+      command: /var/ossec/bin/wazuh-control status
+      register: wazuh_status
+
+    - name: Display the results to the SOC Analyst
+      debug:
+        msg: "{{ wazuh_status.stdout_lines }}"

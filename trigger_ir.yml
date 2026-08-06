@@ -1,0 +1,6 @@
+---
+- name: EMERGENCY RESPONSE - Containment and Triage
+  hosts: compromised_targets
+  become: yes
+  roles:
+    - incident_response

@@ -1,0 +1,6 @@
+---
+# IMPORTANT: Change this to your exact Ansible Control Node IP
+control_node_ip: "192.168.56.103" 
+
+# Where the forensic data will be saved on your machine
+evidence_archive_path: "/root/ansible-soc/evidence/"

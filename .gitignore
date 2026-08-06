@@ -1,0 +1,7 @@
+# Ignore Ansible inventory with credentials
+hosts
+
+# Ignore generated forensic evidence and temporary files
+evidence/
+*.tar.gz
+*.retry

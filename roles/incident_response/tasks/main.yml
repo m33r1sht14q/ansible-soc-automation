@@ -1,0 +1,43 @@
+---
+- name: Create temporary evidence directory on compromised host
+  file:
+    path: /tmp/ir_evidence
+    state: directory
+    mode: '0700'
+
+- name: Phase 1 - Capture Volatile Evidence (Processes, Network, Users)
+  shell: |
+    ps aux > /tmp/ir_evidence/processes.txt
+    netstat -tulnp > /tmp/ir_evidence/network.txt
+    w > /tmp/ir_evidence/users.txt
+    journalctl -n 500 > /tmp/ir_evidence/system_logs.txt
+  ignore_errors: yes
+
+- name: Phase 1 - Compress the evidence
+  archive:
+    path: /tmp/ir_evidence/*
+    dest: /tmp/ir_evidence/{{ inventory_hostname }}_evidence.tar.gz
+
+- name: Phase 1 - Exfiltrate evidence back to Ansible Control Node
+  fetch:
+    src: /tmp/ir_evidence/{{ inventory_hostname }}_evidence.tar.gz
+    dest: "{{ evidence_archive_path }}"
+    flat: yes
+
+- name: Phase 2 - Quarantine Host (Maintain Control Node Access)
+  ufw:
+    rule: allow
+    src: "{{ control_node_ip }}"
+    port: '22'
+    proto: tcp
+
+- name: Phase 2 - Quarantine Host (Deny All Incoming Traffic)
+  ufw:
+    state: enabled
+    default: deny
+    direction: incoming
+
+- name: Phase 2 - Quarantine Host (Deny All Outgoing Traffic)
+  ufw:
+    default: deny
+    direction: outgoing

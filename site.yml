@@ -1,0 +1,7 @@
+---
+- name: SOC Endpoint Configuration and Observability Setup
+  hosts: linux_targets
+  become: yes
+  roles:
+    - system_update
+    - wazuh_agent

@@ -1,0 +1,21 @@
+---
+# Play 1: Restart the Wazuh Agent on the remote target
+- name: Restart Wazuh Agent on Target
+  hosts: linux_targets
+  become: yes
+  tasks:
+    - name: Restart wazuh-agent service
+      systemd:
+        name: wazuh-agent
+        state: restarted
+
+# Play 2: Restart the Wazuh Manager on the local machine
+- name: Restart Wazuh Manager Locally
+  hosts: localhost
+  connection: local
+  become: yes
+  tasks:
+    - name: Restart wazuh-manager service
+      systemd:
+        name: wazuh-manager
+        state: restarted

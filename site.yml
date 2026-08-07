@@ -1,7 +1,13 @@
 ---
-- name: SOC Endpoint Configuration and Observability Setup
+- name: SOC Infrastructure and Tooling Deployment
   hosts: linux_targets
   become: yes
   roles:
     - system_update
     - wazuh_agent
+    - incident_response
+    - manage_users
+    - apache
+    - mysql
+    - wireshark
+    - nessus

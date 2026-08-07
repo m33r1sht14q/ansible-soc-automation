@@ -1,0 +1,16 @@
+---
+- name: Download Nessus vulnerability scanner
+  get_url:
+    url: "https://www.tenable.com/downloads/api/v2/pages/nessus/files/Nessus-10.8.3-ubuntu1404_amd64.deb"
+    dest: "/tmp/Nessus.deb"
+
+- name: Install Nessus from local deb file
+  apt:
+    deb: "/tmp/Nessus.deb"
+    state: present
+
+- name: Start and enable the Nessus service
+  systemd:
+    name: nessusd
+    state: started
+    enabled: yes

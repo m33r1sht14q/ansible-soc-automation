@@ -1,0 +1,7 @@
+---
+- name: Create a new SOC analyst user account
+  user:
+    name: soc_intern
+    state: present
+    shell: /bin/bash
+    create_home: yes

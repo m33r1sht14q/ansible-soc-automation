@@ -1,0 +1,5 @@
+---
+- name: Install Wireshark for network analysis
+  apt:
+    name: wireshark
+    state: present
